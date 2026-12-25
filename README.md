@@ -78,3 +78,9 @@ const paused = await supervisor.run({ input: "Check cust_42 and send payment for
 const done = await supervisor.resumeTask(paused.id, { approved: true, decidedBy: "manager" });
 // done.status === "completed"
 ```
+
+## Plugging into your projects
+
+- **CJF (`Fastify + Postgres/SurrealDB`):** Implement `MicroStore` on Drizzle/Postgres (3 tables: `agent_tasks`, `agent_threads`, `agent_messages`) and expose `supervisor.resumeTask(taskId, decision)` from an authenticated approval endpoint for the dashboard and Chrome extension.
+- **SoftwareFactory (`discipline`):** Keep deterministic workflow control in code, load reviewer/builder lenses from `.md` files via `loadAgentsFromDir()`, and swap models per role behind the `DockedAgent` contract.
+
