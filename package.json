@@ -1,0 +1,42 @@
+{
+  "name": "@nyzh/agent-micro-core",
+  "version": "0.1.0",
+  "description": "Minimal, framework-agnostic TypeScript agent runtime built on Vercel AI SDK + Zod: portable agent definitions, unified Dock adapters, auto-delegation, durable TaskStore with human-in-the-loop approvals.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo": "tsx examples/shop-supervisor.ts",
+    "gate": "pnpm run typecheck && pnpm run test && pnpm run build"
+  },
+  "dependencies": {
+    "ai": "^6.0.86",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@ai-sdk/google": "^3.0.29",
+    "@types/node": "^22.15.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
