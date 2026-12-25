@@ -10,7 +10,7 @@ function sampleTask(overrides: Partial<TaskRecord> = {}): TaskRecord {
     id: "tsk_1",
     agentId: "supervisor",
     threadId: "thr_1",
-    resourceId: "shop:cjf",
+    resourceId: "shop:main",
     depth: 0,
     status: "completed",
     input: "Hello",

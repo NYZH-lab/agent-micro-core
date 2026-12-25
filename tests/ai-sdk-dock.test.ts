@@ -172,7 +172,7 @@ describe("dockAiSdk", () => {
     const task = await supervisor.run({
       input: "Can we fit a brake job tomorrow?",
       threadId: "thr_shop",
-      resourceId: "shop:cjf",
+      resourceId: "shop:main",
     });
 
     expect(task.status).toBe("completed");
@@ -183,7 +183,7 @@ describe("dockAiSdk", () => {
     const childTasks = await store.listTasks({ parentTaskId: task.id });
     expect(childTasks).toHaveLength(1);
     expect(childTasks[0]?.agentId).toBe("booking-agent");
-    expect(childTasks[0]?.resourceId).toBe("shop:cjf");
+    expect(childTasks[0]?.resourceId).toBe("shop:main");
     expect(childTasks[0]?.depth).toBe(1);
 
     // Test delegation depth limit (depth === maxDelegationDepth blocks delegation)

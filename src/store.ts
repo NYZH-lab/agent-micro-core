@@ -87,7 +87,7 @@ interface PersistedSnapshot {
 }
 
 /**
- * Atomic JSON-file backed store for local CLI workflows, SoftwareFactory runs, and demos.
+ * Atomic JSON-file backed store for local CLI workflows, unattended agent runs, and demos.
  * Serializes mutations in-process to prevent concurrent write races.
  */
 export class JsonFileStore implements MicroStore {

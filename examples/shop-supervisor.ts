@@ -220,7 +220,7 @@ async function main() {
           repairOrderId: z.string(),
           amountUsd: z.number().positive(),
         }),
-        // Human-in-the-loop quality gate (mirrors CJF payment approval rule)
+        // Human-in-the-loop quality gate before triggering an external payment link
         requiresApproval: (args) =>
           `Staff approval required before sending $${args.amountUsd} payment link for ${args.repairOrderId}.`,
         execute: async (args) => ({
@@ -238,7 +238,7 @@ async function main() {
   const stream = supervisor.stream({
     input: "Handle Alex's latest message (cust_42) about RO-1084.",
     threadId: "shop-thread-1084",
-    resourceId: "shop:cjf-main",
+    resourceId: "shop:main",
   });
 
   let step = await stream.next();

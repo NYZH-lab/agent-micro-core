@@ -2,7 +2,7 @@
 
 A minimal, zero-bloat TypeScript agent runtime built directly on **Vercel AI SDK v6 (`ai`) + Zod**.
 
-Designed to replace heavyweight multi-package agent frameworks with ~1,200 lines of clean, owned code (only 2 runtime dependencies: `ai` and `zod`) that fits **CJF** (Fastify + Postgres/SurrealDB + multi-agent ops) and **SoftwareFactory** (deterministic multi-model build/review loops).
+Designed to replace heavyweight multi-package agent frameworks with ~1,200 lines of clean, owned code (only 2 runtime dependencies: `ai` and `zod`) — suited for both **multi-agent operations backends** (Fastify/Express + Postgres) and **deterministic code/review pipelines**.
 
 ## What's inside (2 runtime dependencies: `ai`, `zod`)
 
@@ -79,8 +79,8 @@ const done = await supervisor.resumeTask(paused.id, { approved: true, decidedBy:
 // done.status === "completed"
 ```
 
-## Plugging into your projects
+## Plugging into production apps
 
-- **CJF (`Fastify + Postgres/SurrealDB`):** Implement `MicroStore` on Drizzle/Postgres (3 tables: `agent_tasks`, `agent_threads`, `agent_messages`) and expose `supervisor.resumeTask(taskId, decision)` from an authenticated approval endpoint for the dashboard and Chrome extension.
-- **SoftwareFactory (`discipline`):** Keep deterministic workflow control in code, load reviewer/builder lenses from `.md` files via `loadAgentsFromDir()`, and swap models per role behind the `DockedAgent` contract.
+- **Operations backends (`Fastify / Express + Postgres`):** Implement `MicroStore` on Drizzle/Postgres (3 tables: `agent_tasks`, `agent_threads`, `agent_messages`) and expose `supervisor.resumeTask(taskId, decision)` behind an authenticated approval endpoint for your dashboard or browser extension.
+- **Deterministic build & review pipelines:** Keep workflow control flow in code, load reviewer/builder agent lenses from `.md` files via `loadAgentsFromDir()`, and swap models per role behind the `DockedAgent` contract.
 
